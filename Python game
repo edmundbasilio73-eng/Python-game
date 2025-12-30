@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flying Birds Animation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="sky"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(#87ceeb, #ffffff);
+}
+
+.sky {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.bird {
+  position: absolute;
+  width: 30px;
+  height: 15px;
+  background: black;
+  border-radius: 50% 50% 0 0;
+}
+
+.bird::before,
+.bird::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 8px;
+  background: black;
+  border-radius: 50%;
+  top: 5px;
+}
+
+.bird::before {
+  left: -10px;
+}
+
+.bird::after {
+  right: -10px;
+}
+
+@keyframes fly {
+  from {
+    transform: translateX(-50px);
+  }
+  to {
+    transform: translateX(110vw);
+  }
+}
+const sky = document.querySelector(".sky");
+
+function createBird() {
+  const bird = document.createElement("div");
+  bird.classList.add("bird");
+
+  bird.style.top = Math.random() * window.innerHeight * 0.7 + "px";
+
+  const speed = Math.random() * 5 + 5;
+  bird.style.animation = `fly ${speed}s linear`;
+
+  sky.appendChild(bird);
+
+  setTimeout(() => {
+    bird.remove();
+  }, speed * 1000);
+}
+
+setInterval(createBird, 800);
+# Flying Birds Animation 🐦
+
+A simple flying birds animation using HTML, CSS, and JavaScript.
+
+## 🚀 Live Demo
+Open `index.html` in your browser
+
+## 📁 Files
+- index.html
+- style.css
+- main.js
+
+## ✨ Features
+- Random bird height
+- Random flying speed
+- Pure HTML, CSS & JS
+
+## 📜 License
+Free to use
